@@ -1,6 +1,7 @@
 ### step 1:声明一个Rpc的Service
 
 `
+
 @RpcService(name="AddServer")
 public class RpcServerMock {
 	
@@ -18,6 +19,7 @@ public class RpcServerMock {
 	}
 
 }
+
 `
 
 说明：
@@ -26,6 +28,7 @@ public class RpcServerMock {
 ### step 2:RpcServer服务端启动
 
 `
+
 public class RpcServerTest {
 	
 	public static Timer timer;
@@ -53,11 +56,13 @@ public class RpcServerTest {
 	}
 
 }
+
 `
 
 ### step 3:客户端调用
 
 `
+
 public class RpcClientTestOnce {
 
 	public static void main(String[] args){
@@ -117,6 +122,7 @@ public class RpcClientTestOnce {
 	}
 	
 }
+
 `
 
 备注：
