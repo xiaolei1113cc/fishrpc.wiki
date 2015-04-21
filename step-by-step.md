@@ -1,5 +1,6 @@
 ### step 1:声明一个Rpc的Service
 
+`
 @RpcService(name="AddServer")
 public class RpcServerMock {
 	
@@ -17,11 +18,13 @@ public class RpcServerMock {
 	}
 
 }
+`
 说明：
 @RpcService(name="AddServer") 和 @RpcMethod(name="add") 重要，客户端调用时要明确指定这俩参数。
 
 ### step 2:RpcServer服务端启动
 
+`
 public class RpcServerTest {
 	
 	public static Timer timer;
@@ -49,9 +52,11 @@ public class RpcServerTest {
 	}
 
 }
+`
 
 ### step 3:客户端调用
 
+`
 public class RpcClientTestOnce {
 
 	public static void main(String[] args){
@@ -111,6 +116,8 @@ public class RpcClientTestOnce {
 	}
 	
 }
+`
+
 备注：
 1.目前一个RpcClient一个常连接，强烈建议这个类在使用中重用。
 2.如果为了提高性能，可以声明多个RpcClient。
