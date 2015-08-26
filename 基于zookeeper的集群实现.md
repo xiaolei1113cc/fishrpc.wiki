@@ -156,8 +156,7 @@ public class RpcClientBalanceTest {
 
 				@Override
 				public void callBack(AddOutputArgs o) {
-					AddOutputArgs output = (AddOutputArgs)o;
-//					
+					AddOutputArgs output = (AddOutputArgs)o;					
 				}
 
 				@Override
