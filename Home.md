@@ -8,6 +8,7 @@ fishrpc目前实现的功能点：
 * 性能技术器
 * 基于zookeeper的负载均衡
 * 性能：单机简单压测能达到 3W/秒
+* 使用，运行RpcServerTest启动Server，运行RpcClientTest使用客户端。
 
 
 @author 小雷
