@@ -11,6 +11,6 @@ fishrpc目前实现的功能点：
 * 使用，运行RpcServerTest启动Server，运行RpcClientTest使用客户端。
 
 
-@author 小雷
-QQ：43086506
-mail：43086506@qq.com
+* author 小雷
+* QQ：43086506
+* mail：43086506@qq.com
