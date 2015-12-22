@@ -126,10 +126,9 @@ public class RpcClientTestOnce {
 `
 
 备注：
-、
+
 1.目前一个RpcClient一个常连接，强烈建议这个类在使用中重用。
 2.如果为了提高性能，可以声明多个RpcClient。
 3.RpcClient的连接断开会自动重连。
 4.src/test/java/RpcServerTest.java 可以启动测试Rpc Server。
 5.src/test/java/RpcClientTest.java 可以启动测试Rpc client，每秒钟发送一个add请求。RpcClientTestOnce.java发送一个add的请求。
-、
