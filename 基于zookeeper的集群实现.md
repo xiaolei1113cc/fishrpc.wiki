@@ -1,12 +1,12 @@
 实现思想：
-1.服务器端启动时候会在zookeeper注册一个临时节点。
+* 1.服务器端启动时候会在zookeeper注册一个临时节点。
 节点路径/rpcserver/{service}/{server000000},示例如下：
 [zk: localhost:2181(CONNECTED) 8] ls /rpcserver/AddServer
 [server0000000040, server0000000039]
 
-2.客户端启动时候，会根据需要调用的服务名称去订阅这个节点，并根据变化来更新本地缓存。
+* 2.客户端启动时候，会根据需要调用的服务名称去订阅这个节点，并根据变化来更新本地缓存。
 
-3.客户端会根据这个节点，来实现负载均衡，目前支持两种负载均衡的方式。
+* 3.客户端会根据这个节点，来实现负载均衡，目前支持两种负载均衡的方式。
 A) random 随机负载
 B) consistancehash 一致性hash，根据录入参数的hashcode进行负载均衡，因此需要inputArgs支持hashcode()方法。
 
