@@ -1,10 +1,10 @@
 ### 1.网络层
-网络采用netty 3.4.5框架，网络包分割方式参考netty的：	
-LengthFieldBasedFrameDecoder和LengthFieldPrepender。
-它的思想是，按照长度分隔网络传输包。示例如下：	
-解码：
-pipeline.addLast("lengthDecoder", new LengthFieldBasedFrameDecoder(Integer.MAX_VALUE, 0, 4, 0, 4));
-详细解释：
+网络采用netty 3.4.5框架，网络包分割方式参考netty的：  	
+LengthFieldBasedFrameDecoder和LengthFieldPrepender。  
+它的思想是，按照长度分隔网络传输包。示例如下：	  
+解码：  
+pipeline.addLast("lengthDecoder", new LengthFieldBasedFrameDecoder(Integer.MAX_VALUE, 0, 4, 0, 4));  
+详细解释：  
 
      * Creates a new instance.
      *
@@ -33,9 +33,9 @@ pipeline.addLast("lengthDecoder", new LengthFieldBasedFrameDecoder(Integer.MAX_V
 
  
 
-编码：
-pipeline.addLast("lengthEncoder", new LengthFieldPrepender(4,false));
-详细解释：
+编码：  
+pipeline.addLast("lengthEncoder", new LengthFieldPrepender(4,false));  
+详细解释：  
 
      * Creates a new instance.
      *
