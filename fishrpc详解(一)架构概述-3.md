@@ -1,10 +1,10 @@
-### 传输层
-传输层自定义了消息格式RpcPackage，格式如下：
-byte version;
-byte msgType;
-byte[] pack; 
+### 传输层  
+传输层自定义了消息格式RpcPackage，格式如下：  
+byte version;  
+byte msgType;  
+byte[] pack;   
 
-其中msgType的定义如下：
+其中msgType的定义如下：  
 `       Unknown(0,"Unknown"),
 	
 	KeepAlive(1,"KeepAlive"),
