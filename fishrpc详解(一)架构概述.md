@@ -9,8 +9,8 @@ LengthFieldBasedFrameDecoder和LengthFieldPrepender。
 解码：
 pipeline.addLast("lengthDecoder", new LengthFieldBasedFrameDecoder(Integer.MAX_VALUE, 0, 4, 0, 4));
 详细解释：
-、
- /**
+`
+/**
      * Creates a new instance.
      *
      * @param maxFrameLength
@@ -35,9 +35,38 @@ pipeline.addLast("lengthDecoder", new LengthFieldBasedFrameDecoder(Integer.MAX_V
                 lengthFieldOffset, lengthFieldLength, lengthAdjustment,
                 initialBytesToStrip, false);
     }
-、
 
+`
+ 
 
 编码：
 pipeline.addLast("lengthEncoder", new LengthFieldPrepender(4,false));
 详细解释：
+`
+/**
+     * Creates a new instance.
+     *
+     * @param lengthFieldLength the length of the prepended length field.
+     *                          Only 1, 2, 3, 4, and 8 are allowed.
+     * @param lengthIncludesLengthFieldLength
+     *                          if {@code true}, the length of the prepended
+     *                          length field is added to the value of the
+     *                          prepended length field.
+     *
+     * @throws IllegalArgumentException
+     *         if {@code lengthFieldLength} is not 1, 2, 3, 4, or 8
+     */
+    public LengthFieldPrepender(
+            int lengthFieldLength, boolean lengthIncludesLengthFieldLength) {
+        if (lengthFieldLength != 1 && lengthFieldLength != 2 &&
+            lengthFieldLength != 3 && lengthFieldLength != 4 &&
+            lengthFieldLength != 8) {
+            throw new IllegalArgumentException(
+                    "lengthFieldLength must be either 1, 2, 3, 4, or 8: " +
+                    lengthFieldLength);
+        }
+
+        this.lengthFieldLength = lengthFieldLength;
+        this.lengthIncludesLengthFieldLength = lengthIncludesLengthFieldLength;
+    }
+`
