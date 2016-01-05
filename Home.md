@@ -1,4 +1,5 @@
 Welcome to the fishrpc wiki!
+一个开源的rpc框架。
 
 fishrpc目前实现的功能点：
 
