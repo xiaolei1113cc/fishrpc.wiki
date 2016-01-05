@@ -10,8 +10,6 @@ LengthFieldBasedFrameDecoder和LengthFieldPrepender。
 pipeline.addLast("lengthDecoder", new LengthFieldBasedFrameDecoder(Integer.MAX_VALUE, 0, 4, 0, 4));
 详细解释：
 
-`
-/**
      * Creates a new instance.
      *
      * @param maxFrameLength
@@ -37,15 +35,12 @@ pipeline.addLast("lengthDecoder", new LengthFieldBasedFrameDecoder(Integer.MAX_V
                 initialBytesToStrip, false);
     }
 
-`
  
 
 编码：
 pipeline.addLast("lengthEncoder", new LengthFieldPrepender(4,false));
 详细解释：
 
-`
-/**
      * Creates a new instance.
      *
      * @param lengthFieldLength the length of the prepended length field.
@@ -71,4 +66,3 @@ pipeline.addLast("lengthEncoder", new LengthFieldPrepender(4,false));
         this.lengthFieldLength = lengthFieldLength;
         this.lengthIncludesLengthFieldLength = lengthIncludesLengthFieldLength;
     }
-`
