@@ -1,0 +1,43 @@
+fishrpc旨在提供轻量级的rpc框架，高性能、稳定、易用是追求的目标。
+
+架构分层可以分为网络层－传输层－表示层－业务层。
+
+1.网络层
+网络采用netty 3.4.5框架，网络包分割方式参考netty的：	
+LengthFieldBasedFrameDecoder和LengthFieldPrepender。
+它的思想是，按照长度分隔网络传输包。示例如下：	
+解码：
+pipeline.addLast("lengthDecoder", new LengthFieldBasedFrameDecoder(Integer.MAX_VALUE, 0, 4, 0, 4));
+详细解释：
+{code}
+ /**
+     * Creates a new instance.
+     *
+     * @param maxFrameLength
+     *        the maximum length of the frame.  If the length of the frame is
+     *        greater than this value, {@link TooLongFrameException} will be
+     *        thrown.
+     * @param lengthFieldOffset
+     *        the offset of the length field
+     * @param lengthFieldLength
+     *        the length of the length field
+     * @param lengthAdjustment
+     *        the compensation value to add to the value of the length field
+     * @param initialBytesToStrip
+     *        the number of first bytes to strip out from the decoded frame
+     */
+    public LengthFieldBasedFrameDecoder(
+            int maxFrameLength,
+            int lengthFieldOffset, int lengthFieldLength,
+            int lengthAdjustment, int initialBytesToStrip) {
+        this(
+                maxFrameLength,
+                lengthFieldOffset, lengthFieldLength, lengthAdjustment,
+                initialBytesToStrip, false);
+    }
+{code}
+
+
+编码：
+pipeline.addLast("lengthEncoder", new LengthFieldPrepender(4,false));
+详细解释：
