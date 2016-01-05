@@ -9,6 +9,7 @@ LengthFieldBasedFrameDecoder和LengthFieldPrepender。
 解码：
 pipeline.addLast("lengthDecoder", new LengthFieldBasedFrameDecoder(Integer.MAX_VALUE, 0, 4, 0, 4));
 详细解释：
+
 `
 /**
      * Creates a new instance.
@@ -42,6 +43,7 @@ pipeline.addLast("lengthDecoder", new LengthFieldBasedFrameDecoder(Integer.MAX_V
 编码：
 pipeline.addLast("lengthEncoder", new LengthFieldPrepender(4,false));
 详细解释：
+
 `
 /**
      * Creates a new instance.
