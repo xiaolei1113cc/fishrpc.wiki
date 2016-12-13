@@ -40,7 +40,7 @@ windows：
 启动系统即可。  
 
 5。使用帮助  
-a）TProfiler运行状态查看，断口和profile.properties里面一致。  
+a）TProfiler运行状态查看，端口和profile.properties里面一致。  
 java -cp D:\TProfiler_1.0.1/tprofiler-1.0.1.jar com.taobao.profile.client.TProfilerClient 127.0.0.1 30000 status  
 b）刷出数据，注意，这句话不执行，可能导致Tmethod.log没数据，所以必须要。  
 java -cp D:\TProfiler_1.0.1/tprofiler-1.0.1.jar com.taobao.profile.client.TProfilerClient 127.0.0.1 30000 flushmethod  
