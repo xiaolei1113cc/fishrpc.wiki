@@ -16,7 +16,7 @@ https://github.com/alibaba/TProfiler/wiki/TProfiler%E4%BB%8B%E7%BB%8D%E6%96%87%E
 https://github.com/alibaba/TProfiler.wiki.git  
 2。安装配置  
 下载之后，把TProfiler-master\dist\TProfiler_1.0.1.zip 解压缩  
-把tprofiler-1.0.1 和 profile.properties 拷贝到d:\TProfiler_1.0.1  
+把tprofiler-1.0.1.jar 和 profile.properties 拷贝到d:\TProfiler_1.0.1  
 3. 修改配置profile.properties  
 startProfTime = 8:00:00  
 endProfTime = 23:00:00  
